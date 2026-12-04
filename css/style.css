@@ -1,0 +1,228 @@
+/* ---------- Colors (taken from the design) ---------- */
+:root {
+  --cream: #fffde8;
+  --beige: #f5d596;
+  --orange: #f47c57;
+  --blue: #5b73d9;
+  --yellow: #f4c842;
+  --green: #4fa774;
+  --pink: #e4b0b0;
+  --dark: #3a3a3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: "Baloo 2", "Segoe UI", Arial, sans-serif;
+  overflow-x: hidden; /* no sideways scroll */
+  position: relative;
+}
+
+/* ---------- Pink blobs in the corners ---------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  background: var(--pink);
+  z-index: -1;
+}
+
+body::before { /* top right */
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 58% 42% 55% 45% / 50% 60% 40% 50%;
+}
+
+body::after { /* bottom left */
+  bottom: -70px;
+  left: -50px;
+  width: 220px;
+  height: 130px;
+  border-radius: 60% 40% 50% 50% / 70% 60% 40% 30%;
+}
+
+/* ---------- Page container ---------- */
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px 16px 60px;
+}
+
+/* ---------- Title ---------- */
+.title {
+  margin: 0 0 24px;
+  text-align: center;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.title span {
+  display: block;
+  text-shadow: 3px 3px 0 #9a9a9a;
+}
+
+.title-top {
+  font-size: 3rem;
+  color: var(--yellow);
+}
+
+.title-bottom {
+  font-size: 2.6rem;
+  color: var(--green);
+}
+
+/* ---------- Form ---------- */
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 0; /* lets the input shrink on small screens */
+  padding: 10px 14px;
+  font: inherit;
+  border: 3px solid var(--beige);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.todo-form input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.todo-form button {
+  padding: 10px 20px;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: var(--blue);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.form-message {
+  min-height: 1.4em;
+  margin: 6px 4px 0;
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* ---------- Status (loading / error / empty) and count ---------- */
+.status {
+  text-align: center;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.error {
+  color: #c0392b;
+}
+
+.count {
+  margin: 12px 4px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+/* ---------- Task list ---------- */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Blue checkmark on the left */
+.check-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--blue);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* The colored brush-stroke bar */
+.todo-title {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 18px;
+  border-radius: 18px 10px 16px 12px / 14px 18px 10px 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere; /* long words never push the page wider */
+}
+
+/* Alternate beige / orange */
+.todo-item:nth-child(odd) .todo-title {
+  background: var(--beige);
+}
+
+.todo-item:nth-child(even) .todo-title {
+  background: var(--orange);
+  color: #fff;
+}
+
+.delete-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  color: var(--dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #c0392b;
+}
+
+/* ---------- Completed task look ---------- */
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.todo-item.completed .check-btn {
+  color: var(--green);
+}
+
+/* Keyboard focus */
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Small phones (375px) ---------- */
+@media (max-width: 400px) {
+  .title-top { font-size: 2.4rem; }
+  .title-bottom { font-size: 2.1rem; }
+  .check-btn { width: 36px; height: 36px; font-size: 1.6rem; }
+}

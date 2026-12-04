@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <h1 class="title">
+      <span class="title-top">TO DO</span>
+      <span class="title-bottom">LIST!!</span>
+    </h1>
+
+    <!-- Add task form -->
+    <form id="todo-form" class="todo-form">
+      <input id="todo-input" type="text" placeholder="Write a new task..." autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+
+    <!-- Message for empty input / errors in the form -->
+    <p id="form-message" class="form-message" role="alert"></p>
+
+    <!-- Loading / error / empty messages go here -->
+    <p id="status" class="status"></p>
+
+    <!-- "3 of 8 completed" -->
+    <p id="count" class="count"></p>
+
+    <!-- ui.js will build the <li> items inside this list -->
+    <ul id="todo-list" class="todo-list">
+      <!--
+        Example of ONE item that ui.js should create:
+
+        <li class="todo-item">
+          <button class="check-btn" aria-label="Mark complete">✔</button>
+          <span class="todo-title">Task title</span>
+          <button class="delete-btn" aria-label="Delete task">✕</button>
+        </li>
+
+        When a task is completed, add the class "completed" to the <li>.
+      -->
+    </ul>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
